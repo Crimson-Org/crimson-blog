@@ -1,0 +1,10 @@
+title: Crimson Blog
+url: https://crimson-org.github.io
+baseurl: /crimson-blog
+permalink: /:categories/:year-:month-:day/
+exclude: [README.md, LICENSE, dev]
+defaults:
+  - scope:
+      type: posts
+    values:
+      layout: post

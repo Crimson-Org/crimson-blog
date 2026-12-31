@@ -1,0 +1,17 @@
+---
+layout: page
+---
+{%- assign part = site.pages | where: "part", page.categories[0] | first -%}
+<header>
+	<a class="home" href="{{ part.url | relative_url }}"><img class="logo" src="{{ part.logo }}" alt="" width="128" height="128">{{ part.title }}</a>
+</header>
+
+<main>
+	<article class="sheet">
+		<time datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%-d %B %Y" }}</time>
+		<h1>{{ page.title }}</h1>
+		{{ content }}
+	</article>
+</main>
+
+{% include end.html part=part %}

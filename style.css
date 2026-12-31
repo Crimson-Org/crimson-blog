@@ -1,0 +1,174 @@
+/* What every part shares. A part sets its own colors and look in its own style.css */
+
+@font-face {
+	font-family: "Gabarito";
+	src: url("/crimson-chat/gabarito.woff2") format("woff2");
+	font-weight: 400 900;
+	font-display: swap;
+}
+
+:root {
+	--accent: #c8102e;
+	--paper: #f4f2f2;
+	--sheet: white;
+	--ink: #1c1416;
+	--quiet: #6d5f62;
+	font: clamp(18px, 1.1vw, 26px)/1.55 "Gabarito", system-ui, sans-serif;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	background: var(--paper);
+	color: var(--ink);
+}
+
+a {
+	color: var(--accent);
+	text-underline-offset: 0.15em;
+}
+
+a:focus-visible {
+	outline: 3px solid currentcolor;
+	outline-offset: 4px;
+	border-radius: 4px;
+}
+
+h1,
+h2 {
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: 2.2em;
+	font-weight: 800;
+}
+
+h2 {
+	font-size: 1.45em;
+	font-weight: 700;
+}
+
+header,
+main,
+footer {
+	padding: 0 max(16px, (100% - 36rem) / 2);
+}
+
+header {
+	padding-block: 40px 32px;
+}
+
+.logo {
+	display: block;
+	width: 88px;
+	height: auto;
+	margin-bottom: 16px;
+}
+
+header p {
+	margin-top: 8px;
+}
+
+.home {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	color: inherit;
+	font-size: 1.15em;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.home .logo {
+	width: 52px;
+	margin: 0;
+}
+
+main {
+	flex: 1;
+}
+
+.sheet {
+	margin-bottom: 28px;
+	padding: clamp(24px, 4vw, 48px);
+	border-radius: 20px;
+	background: var(--sheet);
+}
+
+.sheet > * + * {
+	margin-top: 0.9em;
+}
+
+.sheet > time + * {
+	margin-top: 0.3em;
+}
+
+.sheet > p + h2 {
+	margin-top: 1.5em;
+}
+
+.sheet h2 a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.sheet h2 a:hover {
+	text-decoration: underline;
+}
+
+section.sheet h2 a {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+time {
+	color: var(--quiet);
+	font-size: 0.9em;
+}
+
+.sheet ul {
+	padding: 0;
+	list-style: none;
+}
+
+.sheet li + li {
+	margin-top: 0.6em;
+}
+
+.sheet li time {
+	display: block;
+}
+
+footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding-block: 12px 48px;
+}
+
+.button {
+	padding: 0.6em 1.2em;
+	border-radius: 10px;
+	background: var(--accent);
+	color: white;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.others {
+	color: var(--quiet);
+	font-size: 0.9em;
+	text-decoration: none;
+}

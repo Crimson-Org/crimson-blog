@@ -1,0 +1,25 @@
+---
+layout: page
+title: Crimson Blog
+summary: What's new in the Crimson apps.
+logo: https://raw.githubusercontent.com/Crimson-Org/.github/main/profile/crimson.svg
+---
+<header>
+	<img class="logo" src="{{ page.logo }}" alt="" width="128" height="128">
+	<h1>{{ page.title }}</h1>
+	<p>{{ page.summary }}</p>
+</header>
+
+<main>
+	{%- assign parts = site.pages | where_exp: "other", "other.part" %}
+	{%- for part in parts %}
+	<section class="sheet">
+		<h2><a href="{{ part.url | relative_url }}"><img src="{{ part.logo }}" alt="" width="64" height="64">{{ part.app }}</a></h2>
+		<ul>
+			{%- for post in site.categories[part.part] limit: 3 %}
+			<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a> <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%-d %B %Y" }}</time></li>
+			{%- endfor %}
+		</ul>
+	</section>
+	{%- endfor %}
+</main>

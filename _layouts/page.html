@@ -1,0 +1,22 @@
+{%- assign folder = page.part | default: page.categories[0] -%}
+{%- if folder %}{% assign part = site.pages | where: "part", folder | first %}{% endif -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{ page.title }}{% if page.date %} - {{ part.title }}{% endif %}</title>
+	{%- assign summary = page.excerpt | default: page.summary | strip_html | strip | escape %}
+	<meta name="description" content="{{ summary }}">
+	<meta property="og:title" content="{{ page.title }}">
+	<meta property="og:description" content="{{ summary }}">
+	<link rel="icon" href="{{ part.logo | default: page.logo }}">
+	<link rel="stylesheet" href="{{ "/style.css" | relative_url }}?{{ site.time | date: "%s" }}">
+	{%- if part %}
+	<link rel="stylesheet" href="{{ part.url | append: "style.css" | relative_url }}?{{ site.time | date: "%s" }}">
+	{%- endif %}
+</head>
+<body>
+	{{ content }}
+</body>
+</html>

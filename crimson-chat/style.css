@@ -1,0 +1,80 @@
+/* The look of the Chat website: its red, its drawings, its wave and its cat */
+
+:root {
+	--paper: #fff6f5;
+	--wave: 48px;
+	--cat: min(66px + 12vw, 260px);
+	--overlap: calc(var(--wave) + 24px);
+}
+
+body {
+	position: relative;
+	isolation: isolate;
+}
+
+/* The drawings lie over the red and the page, fainter below the header */
+body::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: url("/crimson-chat/pattern.svg") 0 0 / clamp(900px, 68vw, 2000px);
+	mask: linear-gradient(rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.1) 360px);
+	pointer-events: none;
+}
+
+header > *,
+main,
+footer {
+	position: relative;
+	z-index: 1;
+}
+
+header {
+	position: relative;
+	padding-bottom: calc(var(--overlap) + 28px);
+	color: white;
+}
+
+/* The cat sits beside these words */
+header p,
+header .home {
+	max-width: calc(100% - var(--cat) - 24px);
+	text-wrap: balance;
+}
+
+header::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	background:
+		radial-gradient(60% 120% at 80% 0%, #ec2f47, transparent 70%),
+		radial-gradient(50% 90% at 0% 100%, #8e0a1d, transparent 75%),
+		#c8102e;
+	mask:
+		url("/crimson-chat/wave.svg") 0 calc(100% + 1px) / 570px calc(var(--wave) + 1px) repeat-x,
+		linear-gradient(black, black);
+	mask-composite: exclude;
+}
+
+main {
+	margin-top: calc(var(--overlap) * -1);
+}
+
+.sheet {
+	position: relative;
+	box-shadow: 0 1px 3px rgb(28 4 8 / 0.12), 0 18px 40px -16px rgb(28 4 8 / 0.28);
+}
+
+/* The cat lies on the newest post, with a paw and its tail over the edge */
+.sheet:first-child::before {
+	content: "";
+	position: absolute;
+	right: 24px;
+	bottom: calc(100% - var(--cat) * 0.28);
+	width: var(--cat);
+	aspect-ratio: 500 / 343;
+	background: url("/crimson-chat/pictures/cat.webp") 0 0 / 100%;
+	filter: drop-shadow(0 8px 10px rgb(28 4 8 / 0.35));
+	pointer-events: none;
+}
